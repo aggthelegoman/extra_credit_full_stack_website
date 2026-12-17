@@ -300,14 +300,26 @@ app.use((err, req, res, next) => {
 });
 
 async function start() {
-  try {
-    await ensureCountryTable();
-    app.listen(PORT, () => {
-      console.log(`Country Catalog server listening on port ${PORT}`);
-    });
-  } catch (err) {
-    console.error("Failed to start server:", err);
-    process.exit(1);
+  const maxRetries = 30;
+  const delayMs = 3000;
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      await ensureCountryTable();
+      app.listen(PORT, () => {
+        console.log(`Country Catalog server listening on port ${PORT}`);
+      });
+      return;
+    } catch (err) {
+      console.error(`Startup attempt ${attempt}/${maxRetries} failed: ${err.message}`);
+      if (attempt === maxRetries) {
+        console.error("Could not connect to the database after multiple attempts. Exiting.");
+        console.error(err);
+        process.exit(1);
+      }
+      console.log(`Retrying in ${delayMs / 1000} seconds...`);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
   }
 }
 

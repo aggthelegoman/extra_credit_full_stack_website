@@ -19,6 +19,8 @@ services:
       DB_SSL: "false"
     depends_on:
       - db
+    networks:
+      - country-catalog-net
 
   db:
     image: postgres:16-alpine
@@ -30,6 +32,12 @@ services:
       POSTGRES_DB: country_catalog
     volumes:
       - /DATA/AppData/country-catalog/pgdata:/var/lib/postgresql/data
+    networks:
+      - country-catalog-net
+
+networks:
+  country-catalog-net:
+    driver: bridge
 
 x-casaos:
   architectures:
