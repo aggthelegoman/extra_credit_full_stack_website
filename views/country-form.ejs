@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= mode === 'edit' ? 'Edit Country' : 'Add Country' %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Country Catalog</a>
+            <div class="d-flex align-items-center gap-2">
+                <span class="me-2">Logged in as <%= username %></span>
+                <a class="btn btn-outline-secondary" href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1><%= mode === 'edit' ? 'Edit Country' : 'Add Country' %></h1>
+
+        <% if (errors && errors.length > 0) { %>
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    <% errors.forEach((err) => { %>
+                        <li><%= err %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="<%= mode === 'edit' ? '/countries/edit/' + country.country_id : '/countries/add' %>" method="post">
+            <% if (mode === 'edit') { %>
+                <div class="mb-3">
+                    <label class="form-label">Country ID</label>
+                    <input type="text" class="form-control" value="<%= country.country_id %>" disabled>
+                </div>
+            <% } %>
+
+            <div class="mb-3">
+                <label class="form-label" for="country_name">Country Name</label>
+                <input type="text" class="form-control" id="country_name" name="country_name" maxlength="30" required value="<%= country.country_name || '' %>">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="popular_site">Popular Site</label>
+                <input type="text" class="form-control" id="popular_site" name="popular_site" maxlength="50" required value="<%= country.popular_site || '' %>">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="capital">Capital</label>
+                <input type="text" class="form-control" id="capital" name="capital" maxlength="30" required value="<%= country.capital || '' %>">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="population">Population</label>
+                <input type="number" class="form-control" id="population" name="population" min="0" step="1" required value="<%= country.population === null || country.population === undefined ? '' : country.population %>">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="visited">Visited (Y/N)</label>
+                <select class="form-select" id="visited" name="visited">
+                    <option value="" <%= !country.visited ? 'selected' : '' %>></option>
+                    <option value="Y" <%= country.visited === 'Y' ? 'selected' : '' %>>Y</option>
+                    <option value="N" <%= country.visited === 'N' ? 'selected' : '' %>>N</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><%= mode === 'edit' ? 'Save Changes' : 'Add Country' %></button>
+            <a class="btn btn-secondary" href="/countries">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

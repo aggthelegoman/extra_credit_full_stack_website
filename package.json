@@ -1,0 +1,21 @@
+{
+  "name": "extra-credit-full-stack-website",
+  "version": "1.0.0",
+  "description": "Country catalog full-stack website for IS403 extra credit",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "knex": "^3.1.0",
+    "pg": "^8.13.1"
+  }
+}
