@@ -1,7 +1,7 @@
 name: country-catalog
 services:
   app:
-    image: ghcr.io/YOUR_GITHUB_USERNAME/extra_credit_full_stack_website:latest
+    image: ghcr.io/aggthelegoman/extra_credit_full_stack_website:latest
     container_name: country_catalog_app
     restart: unless-stopped
     ports:
